@@ -10,6 +10,13 @@
         <item name="android:layout_height">56dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:layout_margin">4dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:insetTop">0dp</item>
@@ -19,7 +26,8 @@
 
     <style name="SciButton" parent="CalcButton">
         <item name="android:layout_height">46dp</item>
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textAllCaps">false</item>
         <item name="backgroundTint">@color/btn_scientific</item>
         <item name="android:textColor">@color/text_secondary</item>
     </style>

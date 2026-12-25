@@ -78,6 +78,14 @@ class MainActivity : AppCompatActivity() {
 
         listOf(R.id.btnBackspace, R.id.btnPercent).forEach { utilButtons.add(findViewById(it)) }
 
+        val allMainButtons = listOf(
+            R.id.btnClear, R.id.btnBackspace, R.id.btnPercent, R.id.btnDivide,
+            R.id.btn7, R.id.btn8, R.id.btn9, R.id.btnMultiply,
+            R.id.btn4, R.id.btn5, R.id.btn6, R.id.btnSubtract,
+            R.id.btn1, R.id.btn2, R.id.btn3, R.id.btnAdd,
+            R.id.btn0, R.id.btnDot, R.id.btnEquals
+        ).map { findViewById<Button>(it) }
+
         listOf(
             R.id.btnSin, R.id.btnCos, R.id.btnTan, R.id.btnLog, R.id.btnLn,
             R.id.btnOpenParen, R.id.btnCloseParen, R.id.btnSqrt, R.id.btnPower, R.id.btnFactorial,
@@ -89,6 +97,13 @@ class MainActivity : AppCompatActivity() {
             isSciVisible = !isSciVisible
             sciPanel.visibility = if (isSciVisible) View.VISIBLE else View.GONE
             switchSci.text = if (isSciVisible) "SCI: ON" else "SCI: OFF"
+            val heightDp = if (isSciVisible) 56 else 74
+            val textSp = if (isSciVisible) 18f else 22f
+            val heightPx = (heightDp * resources.displayMetrics.density).toInt()
+            allMainButtons.forEach { btn ->
+                btn.layoutParams = btn.layoutParams.apply { height = heightPx }
+                btn.textSize = textSp
+            }
         }
 
         switchAngle.setOnClickListener {
