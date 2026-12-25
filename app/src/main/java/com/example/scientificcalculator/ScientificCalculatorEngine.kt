@@ -4,21 +4,42 @@ import kotlin.math.*
 
 /**
  * Pure Kotlin recursive-descent parser & evaluator for basic and scientific expressions.
- * Supports: +, -, *, /, ^, %, parentheses, !, π, e, sin, cos, tan, asin, acos, atan, log, ln, sqrt.
+ * Fixes included:
+ * - Implicit multiplication: 2π, 2(3+4), (2)(3), 2sin(30)
+ * - Postfix percentage: 100% -> 1, 50% -> 0.5, 200*10% -> 20
+ * - Clean trig precision: sin(180) = 0, cos(90) = 0, tan(90) = ArithmeticException
+ * - Auto-close unmatched opening parentheses
+ * - Strip trailing binary operators (e.g. 23+23+ -> 23+23)
  */
 object ScientificCalculatorEngine {
 
     fun evaluate(expression: String, isDegreeMode: Boolean = true): Double {
-        val sanitized = expression
+        var sanitized = expression
             .replace("×", "*")
             .replace("÷", "/")
             .replace("−", "-")
             .replace("√(", "sqrt(")
-            .replace("π", PI.toString())
-            .replace(Regex("(?<![a-zA-Z])e(?![a-zA-Z])"), E.toString())
+            .replace("π", "(${PI})")
+            .replace(Regex("(?<![a-zA-Z])e(?![a-zA-Z])"), "(${E})")
             .replace(" ", "")
 
-        require(sanitized.isNotEmpty()) { "Empty expression" }
+        // Strip trailing binary operators (e.g., 23+23+ -> 23+23)
+        sanitized = sanitized.replace(Regex("[+\\-*/^]+$"), "")
+        if (sanitized.isEmpty()) return 0.0
+
+        // Auto-close unmatched opening parentheses
+        val openCount = sanitized.count { it == '(' }
+        val closeCount = sanitized.count { it == ')' }
+        if (openCount > closeCount) {
+            sanitized += ")".repeat(openCount - closeCount)
+        }
+
+        // Implicit multiplication: 2(, )(, )2, 2sqrt, etc.
+        sanitized = sanitized
+            .replace(Regex("(\\d|\\)|!|%)\\("), "$1*(")
+            .replace(Regex("\\)(\\d)"), ")*$1")
+            .replace(Regex("(\\d|\\)|!|%)([a-zA-Z])"), "$1*$2")
+
         return Parser(sanitized, isDegreeMode).parse()
     }
 
@@ -72,7 +93,6 @@ object ScientificCalculatorEngine {
                         if (divisor == 0.0) throw ArithmeticException("Division by zero")
                         x / divisor
                     }
-                    eat('%'.code) -> x % parseFactor()
                     else -> return x
                 }
             }
@@ -100,8 +120,12 @@ object ScientificCalculatorEngine {
                 throw IllegalArgumentException("Unexpected: ${ch.toChar()}")
             }
 
-            if (eat('!'.code)) {
-                x = factorial(x)
+            while (true) {
+                when {
+                    eat('!'.code) -> x = factorial(x)
+                    eat('%'.code) -> x /= 100.0
+                    else -> break
+                }
             }
 
             if (eat('^'.code)) {
@@ -111,6 +135,8 @@ object ScientificCalculatorEngine {
             return x
         }
 
+        private fun cleanZero(v: Double): Double = if (abs(v) < 1e-12) 0.0 else v
+
         private fun applyFunction(func: String, value: Double): Double {
             val angle = if (isDegreeMode) Math.toRadians(value) else value
             return when (func) {
@@ -118,9 +144,13 @@ object ScientificCalculatorEngine {
                     if (value < 0) throw ArithmeticException("Invalid input for sqrt")
                     sqrt(value)
                 }
-                "sin" -> sin(angle)
-                "cos" -> cos(angle)
-                "tan" -> tan(angle)
+                "sin" -> cleanZero(sin(angle))
+                "cos" -> cleanZero(cos(angle))
+                "tan" -> {
+                    val c = cos(angle)
+                    if (abs(c) < 1e-12) throw ArithmeticException("Undefined")
+                    cleanZero(sin(angle) / c)
+                }
                 "asin" -> if (isDegreeMode) Math.toDegrees(asin(value)) else asin(value)
                 "acos" -> if (isDegreeMode) Math.toDegrees(acos(value)) else acos(value)
                 "atan" -> if (isDegreeMode) Math.toDegrees(atan(value)) else atan(value)

@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_dark"
     android:orientation="vertical"
     android:padding="12dp">
 
-    <!-- Top Mode Bar -->
+    <!-- Top Action Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="8dp">
+        android:paddingHorizontal="4dp">
 
         <TextView
             android:id="@+id/tvMode"
@@ -24,26 +25,122 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/btnToggleMode"
+        <Button
+            android:id="@+id/btnUndo"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/surface_dark"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/surface_dark"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
             android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp"
-            android:text="DEG / RAD"
+            android:text="Undo"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnClearHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:backgroundTint="@color/surface_dark"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="12dp"
+            android:text="Clear History"
+            android:textAllCaps="false"
             android:textColor="@color/text_primary"
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- Display -->
+    <!-- Switch Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp">
+
+        <Button
+            android:id="@+id/switchSci"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_dark"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="6dp"
+            android:text="SCI: ON"
+            android:textAllCaps="false"
+            android:textColor="@color/btn_operator"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/switchAngle"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_dark"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="6dp"
+            android:text="DEG"
+            android:textAllCaps="false"
+            android:textColor="@color/btn_operator"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/switchTheme"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_dark"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="6dp"
+            android:text="Dark"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Scrollable History + Bottom Live Input Display -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:gravity="bottom|end"
         android:orientation="vertical"
-        android:padding="12dp">
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="10dp">
+
+        <ScrollView
+            android:id="@+id/historyScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/historyContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="bottom|end"
+                android:orientation="vertical" />
+        </ScrollView>
+
+        <View
+            android:id="@+id/displayDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="8dp"
+            android:background="@color/divider_dark" />
 
         <TextView
             android:id="@+id/tvExpression"
@@ -52,55 +149,51 @@
             android:ellipsize="start"
             android:gravity="end"
             android:maxLines="2"
-            android:text=""
-            android:textColor="@color/text_secondary"
-            android:textSize="24sp" />
-
-        <TextView
-            android:id="@+id/tvResult"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="end"
-            android:maxLines="1"
             android:text="0"
             android:textColor="@color/text_primary"
-            android:textSize="48sp"
+            android:textSize="40sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Scientific Rows -->
+    <!-- Collapsible Scientific Rows -->
     <LinearLayout
+        android:id="@+id/sciPanel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <Button android:id="@+id/btnSin" style="@style/SciButton" android:text="sin" />
-        <Button android:id="@+id/btnCos" style="@style/SciButton" android:text="cos" />
-        <Button android:id="@+id/btnTan" style="@style/SciButton" android:text="tan" />
-        <Button android:id="@+id/btnLog" style="@style/SciButton" android:text="log" />
-        <Button android:id="@+id/btnLn" style="@style/SciButton" android:text="ln" />
-    </LinearLayout>
+        android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <Button android:id="@+id/btnOpenParen" style="@style/SciButton" android:text="(" />
-        <Button android:id="@+id/btnCloseParen" style="@style/SciButton" android:text=")" />
-        <Button android:id="@+id/btnSqrt" style="@style/SciButton" android:text="√" />
-        <Button android:id="@+id/btnPower" style="@style/SciButton" android:text="^" />
-        <Button android:id="@+id/btnFactorial" style="@style/SciButton" android:text="!" />
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnSin" style="@style/SciButton" android:text="sin" />
+            <Button android:id="@+id/btnCos" style="@style/SciButton" android:text="cos" />
+            <Button android:id="@+id/btnTan" style="@style/SciButton" android:text="tan" />
+            <Button android:id="@+id/btnLog" style="@style/SciButton" android:text="log" />
+            <Button android:id="@+id/btnLn" style="@style/SciButton" android:text="ln" />
+        </LinearLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <Button android:id="@+id/btnPi" style="@style/SciButton" android:text="π" />
-        <Button android:id="@+id/btnE" style="@style/SciButton" android:text="e" />
-        <Button android:id="@+id/btnAsin" style="@style/SciButton" android:text="asin" />
-        <Button android:id="@+id/btnAcos" style="@style/SciButton" android:text="acos" />
-        <Button android:id="@+id/btnAtan" style="@style/SciButton" android:text="atan" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnOpenParen" style="@style/SciButton" android:text="(" />
+            <Button android:id="@+id/btnCloseParen" style="@style/SciButton" android:text=")" />
+            <Button android:id="@+id/btnSqrt" style="@style/SciButton" android:text="√" />
+            <Button android:id="@+id/btnPower" style="@style/SciButton" android:text="^" />
+            <Button android:id="@+id/btnFactorial" style="@style/SciButton" android:text="!" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnPi" style="@style/SciButton" android:text="π" />
+            <Button android:id="@+id/btnE" style="@style/SciButton" android:text="e" />
+            <Button android:id="@+id/btnAsin" style="@style/SciButton" android:text="asin" />
+            <Button android:id="@+id/btnAcos" style="@style/SciButton" android:text="acos" />
+            <Button android:id="@+id/btnAtan" style="@style/SciButton" android:text="atan" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- Main Keypad -->
