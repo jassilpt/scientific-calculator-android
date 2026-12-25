@@ -1,0 +1,11 @@
+<resources>
+    <color name="bg_dark">#0F172A</color>
+    <color name="surface_dark">#1E293B</color>
+    <color name="btn_number">#334155</color>
+    <color name="btn_scientific">#1E293B</color>
+    <color name="btn_operator">#F59E0B</color>
+    <color name="btn_clear">#EF4444</color>
+    <color name="btn_equals">#10B981</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#94A3B8</color>
+</resources>
